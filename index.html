@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CCL Contact Form</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ccl-blue: #053B5A;
+      --ccl-green: #01ABA0;
+      --bg-gray: #f4f6f8;
+      --text-dark: #1f2937;
+      --text-muted: #6b7280;
+      --border-color: #d1d5db;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Open Sans', sans-serif;
+      background-color: var(--bg-gray);
+      color: var(--text-dark);
+      padding: 24px 16px;
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+      align-items: flex-start;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 600px;
+      background: #ffffff;
+      border-radius: 10px;
+      box-shadow: 0 4px 16px rgba(5, 59, 90, 0.08);
+      border-top: 8px solid var(--ccl-blue);
+      padding: 32px 28px;
+      margin-top: 16px;
+    }
+
+    h1 {
+      font-family: 'Montserrat', sans-serif;
+      color: var(--ccl-blue);
+      font-size: 1.6rem;
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-bottom: 28px;
+    }
+
+    .field {
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 6px;
+      font-size: 0.95rem;
+    }
+
+    .required {
+      color: #dc2626;
+    }
+
+    input[type="text"],
+    input[type="tel"],
+    input[type="email"] {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      font-family: 'Open Sans', sans-serif;
+      font-size: 0.95rem;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    input:focus {
+      outline: none;
+      border-color: var(--ccl-green);
+      box-shadow: 0 0 0 3px rgba(1, 171, 160, 0.15);
+    }
+
+    button {
+      width: 100%;
+      padding: 13px;
+      background-color: var(--ccl-blue);
+      color: #ffffff;
+      border: none;
+      border-radius: 6px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.2s;
+      margin-top: 8px;
+    }
+
+    button:hover {
+      background-color: var(--ccl-green);
+    }
+
+    button:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    #status {
+      margin-top: 16px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      text-align: center;
+      display: none;
+    }
+
+    #status.success { color: var(--ccl-green); display: block; }
+    #status.error { color: #dc2626; display: block; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- TEXTOS EDITÁVEIS -->
+    <h1>Registration Form</h1>
+    <p class="subtitle">Please fill out your details below. Fields marked with * are required.</p>
+
+    <form id="ccl-form">
+      <div class="field">
+        <label for="fullName">Full Name <span class="required">*</span></label>
+        <input type="text" id="fullName" name="Full Name" placeholder="Your full name" required>
+      </div>
+
+      <div class="field">
+        <label for="phone">Phone Number (optional)</label>
+        <input type="tel" id="phone" name="Phone Number" placeholder="+351 900 000 000">
+      </div>
+
+      <div class="field">
+        <label for="company">Company Name <span class="required">*</span></label>
+        <input type="text" id="company" name="Company Name" placeholder="Your company" required>
+      </div>
+
+      <div class="field">
+        <label for="email">Email Address <span class="required">*</span></label>
+        <input type="email" id="email" name="Email Address" placeholder="name@company.com" required>
+      </div>
+
+      <button type="submit" id="submit-btn">Submit</button>
+      <div id="status"></div>
+    </form>
+  </div>
+
+  <script>
+    // URL do Google Apps Script (Web App)
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwwajHRYi6WOfp2ZZl1KBp_ImNdV4OpVKmuFqN47goYzMZSSSCNSiGXqJJ9yDrCQzk2/exec";
+
+    const form = document.getElementById("ccl-form");
+    const submitBtn = document.getElementById("submit-btn");
+    const statusMsg = document.getElementById("status");
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Submitting...";
+      statusMsg.className = "";
+      statusMsg.style.display = "none";
+
+      try {
+        await fetch(SCRIPT_URL, {
+          method: "POST",
+          body: new FormData(form),
+          mode: "no-cors"
+        });
+
+        statusMsg.textContent = "Thank you! Your response has been recorded.";
+        statusMsg.className = "success";
+        form.reset();
+      } catch (error) {
+        statusMsg.textContent = "Something went wrong. Please try again.";
+        statusMsg.className = "error";
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Submit";
+      }
+    });
+  </script>
+</body>
+</html>
