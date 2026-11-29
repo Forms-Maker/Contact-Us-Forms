@@ -3,170 +3,410 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>CCL Contact Form</title>
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <title>Contact Us · Católica Consulting Linked</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
   <style>
     :root {
       --ccl-blue: #053B5A;
+      --ccl-blue-dark: #042f48;
       --ccl-green: #01ABA0;
-      --bg-gray: #f4f6f8;
-      --text-dark: #1f2937;
-      --text-muted: #6b7280;
-      --border-color: #d1d5db;
+      --ccl-green-hover: #019188;
+      --text-white: #ffffff;
+      --text-muted: #9db8c9;
+      --border-subtle: rgba(255, 255, 255, 0.28);
+      --error-color: #ff8a8a;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
     body {
       font-family: 'Open Sans', sans-serif;
-      background-color: var(--bg-gray);
-      color: var(--text-dark);
-      padding: 24px 16px;
-      display: flex;
-      justify-content: center;
+      background-color: var(--ccl-blue);
+      color: var(--text-white);
       min-height: 100vh;
-      align-items: flex-start;
+      display: flex;
+      flex-direction: column;
     }
 
-    .container {
+    /* Top Header Bar (igual ao exemplo) */
+    header {
       width: 100%;
-      max-width: 600px;
-      background: #ffffff;
-      border-radius: 10px;
-      box-shadow: 0 4px 16px rgba(5, 59, 90, 0.08);
-      border-top: 8px solid var(--ccl-blue);
-      padding: 32px 28px;
-      margin-top: 16px;
+      background-color: var(--ccl-blue-dark);
+      border-bottom: 3px solid var(--ccl-green);
+      padding: 16px 24px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .header-inner {
+      width: 100%;
+      max-width: 640px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    /* Se carregares um ficheiro logo.png oficial, ele aparece aqui */
+    .logo-img {
+      height: 30px;
+      width: auto;
+      display: block;
+    }
+
+    .logo-fallback {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text-white);
+    }
+
+    .logo-text {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1rem;
+      letter-spacing: -0.01em;
+    }
+
+    .logo-text strong {
+      font-weight: 700;
+    }
+
+    .logo-text span {
+      font-weight: 400;
+      opacity: 0.9;
+    }
+
+    /* Main Content Area */
+    main {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 40px 24px;
+    }
+
+    .form-wrapper {
+      width: 100%;
+      max-width: 640px;
+    }
+
+    /* Step / Pergunta */
+    .step {
+      display: none;
+      animation: fadeIn 0.35s ease;
+    }
+
+    .step.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .eyebrow {
+      font-family: 'Open Sans', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 14px;
     }
 
     h1 {
       font-family: 'Montserrat', sans-serif;
-      color: var(--ccl-blue);
-      font-size: 1.6rem;
-      margin-bottom: 8px;
+      font-size: clamp(1.8rem, 4vw, 2.5rem);
+      font-weight: 800;
+      line-height: 1.18;
+      margin-bottom: 14px;
+      color: var(--text-white);
     }
 
     .subtitle {
-      color: var(--text-muted);
-      font-size: 0.95rem;
-      margin-bottom: 28px;
+      font-size: 1.05rem;
+      line-height: 1.6;
+      color: rgba(255, 255, 255, 0.85);
+      margin-bottom: 32px;
     }
 
-    .field {
-      margin-bottom: 20px;
-    }
-
-    label {
-      display: block;
-      font-weight: 600;
-      margin-bottom: 6px;
-      font-size: 0.95rem;
-    }
-
-    .required {
-      color: #dc2626;
+    .required-mark {
+      color: var(--ccl-green);
     }
 
     input[type="text"],
     input[type="tel"],
     input[type="email"] {
       width: 100%;
-      padding: 12px 14px;
-      border: 1px solid var(--border-color);
-      border-radius: 6px;
+      background: transparent;
+      border: none;
+      border-bottom: 2px solid var(--border-subtle);
+      padding: 12px 0;
       font-family: 'Open Sans', sans-serif;
-      font-size: 0.95rem;
-      transition: border-color 0.2s, box-shadow 0.2s;
+      font-size: 1.25rem;
+      color: var(--text-white);
+      outline: none;
+      transition: border-color 0.2s;
+      margin-bottom: 12px;
+    }
+
+    input::placeholder {
+      color: rgba(255, 255, 255, 0.38);
     }
 
     input:focus {
-      outline: none;
-      border-color: var(--ccl-green);
-      box-shadow: 0 0 0 3px rgba(1, 171, 160, 0.15);
+      border-bottom-color: var(--ccl-green);
     }
 
-    button {
-      width: 100%;
-      padding: 13px;
-      background-color: var(--ccl-blue);
-      color: #ffffff;
-      border: none;
-      border-radius: 6px;
-      font-family: 'Montserrat', sans-serif;
-      font-size: 1rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: background-color 0.2s;
+    .error-msg {
+      color: var(--error-color);
+      font-size: 0.9rem;
+      min-height: 22px;
+      margin-bottom: 20px;
+    }
+
+    /* Botões */
+    .actions {
+      display: flex;
+      align-items: center;
+      gap: 16px;
       margin-top: 8px;
     }
 
-    button:hover {
+    .btn-primary {
       background-color: var(--ccl-green);
+      color: var(--text-white);
+      border: none;
+      border-radius: 6px;
+      padding: 13px 28px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.2s, transform 0.1s;
     }
 
-    button:disabled {
+    .btn-primary:hover {
+      background-color: var(--ccl-green-hover);
+    }
+
+    .btn-primary:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary:disabled {
       opacity: 0.6;
       cursor: not-allowed;
     }
 
-    #status {
-      margin-top: 16px;
-      font-size: 0.95rem;
+    .btn-secondary {
+      background: transparent;
+      color: var(--text-muted);
+      border: 1px solid var(--border-subtle);
+      border-radius: 6px;
+      padding: 12px 20px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.9rem;
       font-weight: 600;
-      text-align: center;
-      display: none;
+      cursor: pointer;
+      transition: color 0.2s, border-color 0.2s;
     }
 
-    #status.success { color: var(--ccl-green); display: block; }
-    #status.error { color: #dc2626; display: block; }
+    .btn-secondary:hover {
+      color: var(--text-white);
+      border-color: var(--text-white);
+    }
+
+    .hint {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-left: auto;
+    }
+
+    .signature {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--text-white);
+      margin-top: 24px;
+    }
+
+    @media (max-width: 600px) {
+      .hint { display: none; }
+      input[type="text"], input[type="tel"], input[type="email"] {
+        font-size: 1.1rem;
+      }
+    }
   </style>
 </head>
 <body>
-  <div class="container">
-    <!-- TEXTOS EDITÁVEIS -->
-    <h1>Registration Form</h1>
-    <p class="subtitle">Please fill out your details below. Fields marked with * are required.</p>
 
-    <form id="ccl-form">
-      <div class="field">
-        <label for="fullName">Full Name <span class="required">*</span></label>
-        <input type="text" id="fullName" name="Full Name" placeholder="Your full name" required>
+  <!-- CABEÇALHO COM LOGÓTIPO CCL -->
+  <header>
+    <div class="header-inner">
+      <!-- Se carregares o ficheiro oficial 'logo.png' no GitHub, ele será usado automaticamente. Caso contrário, aparece o logótipo em SVG abaixo. -->
+      <img src="logo.png" alt="Católica Consulting Linked" class="logo-img"
+           onerror="this.style.display='none'; document.getElementById('svg-logo').style.display='flex';">
+      <div id="svg-logo" class="logo-fallback" style="display:none;">
+        <svg width="28" height="30" viewBox="0 0 32 34" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M16 2L28.5 9.2V23.6L16 30.8L3.5 23.6V9.2L16 2Z" stroke="white" stroke-width="2.4" stroke-linejoin="round"/>
+          <path d="M16 7.5C12.2 10.5 11.2 15.8 14.5 20.5C15.5 21.9 16 23.5 16 25.5C16 21 19.8 17.8 20.5 13.5C21 10.6 18.8 8.5 16 7.5Z" stroke="white" stroke-width="2" stroke-linejoin="round"/>
+        </svg>
+        <div class="logo-text"><strong>Católica Consulting</strong> <span>Linked</span></div>
       </div>
+    </div>
+  </header>
 
-      <div class="field">
-        <label for="phone">Phone Number (optional)</label>
-        <input type="tel" id="phone" name="Phone Number" placeholder="+351 900 000 000">
+  <main>
+    <div class="form-wrapper">
+      <form id="ccl-form" novalidate>
+
+        <!-- PERGUNTA 1: FULL NAME -->
+        <div class="step active" data-step="1">
+          <div class="eyebrow">CONTACT US · QUESTION 1 OF 4</div>
+          <h1>What is your full name?<span class="required-mark">*</span></h1>
+          <input type="text" id="fullName" name="Full Name" placeholder="Type your answer here..." required autocomplete="name">
+          <div class="error-msg" id="error-1"></div>
+          <div class="actions">
+            <button type="button" class="btn-primary" onclick="nextStep(1)">Next &rarr;</button>
+            <span class="hint">press <strong>Enter ↵</strong></span>
+          </div>
+        </div>
+
+        <!-- PERGUNTA 2: PHONE NUMBER -->
+        <div class="step" data-step="2">
+          <div class="eyebrow">CONTACT US · QUESTION 2 OF 4</div>
+          <h1>What is your phone number?</h1>
+          <p class="subtitle">This field is optional — feel free to skip it.</p>
+          <input type="tel" id="phone" name="Phone Number" placeholder="+351 900 000 000" autocomplete="tel">
+          <div class="error-msg" id="error-2"></div>
+          <div class="actions">
+            <button type="button" class="btn-secondary" onclick="prevStep(2)">&larr; Back</button>
+            <button type="button" class="btn-primary" onclick="nextStep(2)">Next &rarr;</button>
+            <span class="hint">press <strong>Enter ↵</strong></span>
+          </div>
+        </div>
+
+        <!-- PERGUNTA 3: COMPANY NAME -->
+        <div class="step" data-step="3">
+          <div class="eyebrow">CONTACT US · QUESTION 3 OF 4</div>
+          <h1>What is your company name?<span class="required-mark">*</span></h1>
+          <input type="text" id="company" name="Company Name" placeholder="Type your company name..." required autocomplete="organization">
+          <div class="error-msg" id="error-3"></div>
+          <div class="actions">
+            <button type="button" class="btn-secondary" onclick="prevStep(3)">&larr; Back</button>
+            <button type="button" class="btn-primary" onclick="nextStep(3)">Next &rarr;</button>
+            <span class="hint">press <strong>Enter ↵</strong></span>
+          </div>
+        </div>
+
+        <!-- PERGUNTA 4: EMAIL ADDRESS -->
+        <div class="step" data-step="4">
+          <div class="eyebrow">CONTACT US · QUESTION 4 OF 4</div>
+          <h1>What is your email address?<span class="required-mark">*</span></h1>
+          <input type="email" id="email" name="Email Address" placeholder="name@company.com" required autocomplete="email">
+          <div class="error-msg" id="error-4"></div>
+          <div class="actions">
+            <button type="button" class="btn-secondary" onclick="prevStep(4)">&larr; Back</button>
+            <button type="submit" class="btn-primary" id="submit-btn">Submit</button>
+            <span class="hint">press <strong>Enter ↵</strong></span>
+          </div>
+        </div>
+
+      </form>
+
+      <!-- ECRÃ FINAL DE CONFIRMAÇÃO (igual ao exemplo) -->
+      <div class="step" id="success-screen">
+        <div class="eyebrow">CONTACT US · CATÓLICA CONSULTING LINKED</div>
+        <h1>Thank you for reaching out.</h1>
+        <p class="subtitle">Your response has been submitted. Our team will get back to you shortly.</p>
+        <p class="signature">— Católica Consulting Linked</p>
       </div>
-
-      <div class="field">
-        <label for="company">Company Name <span class="required">*</span></label>
-        <input type="text" id="company" name="Company Name" placeholder="Your company" required>
-      </div>
-
-      <div class="field">
-        <label for="email">Email Address <span class="required">*</span></label>
-        <input type="email" id="email" name="Email Address" placeholder="name@company.com" required>
-      </div>
-
-      <button type="submit" id="submit-btn">Submit</button>
-      <div id="status"></div>
-    </form>
-  </div>
+    </div>
+  </main>
 
   <script>
     // URL do Google Apps Script (Web App)
     const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwwajHRYi6WOfp2ZZl1KBp_ImNdV4OpVKmuFqN47goYzMZSSSCNSiGXqJJ9yDrCQzk2/exec";
 
+    let currentStep = 1;
+    const totalSteps = 4;
     const form = document.getElementById("ccl-form");
     const submitBtn = document.getElementById("submit-btn");
-    const statusMsg = document.getElementById("status");
 
+    function showStep(stepNumber) {
+      document.querySelectorAll(".step").forEach(el => el.classList.remove("active"));
+      const target = document.querySelector(`.step[data-step="${stepNumber}"]`);
+      if (target) {
+        target.classList.add("active");
+        const input = target.querySelector("input");
+        if (input) setTimeout(() => input.focus(), 100);
+      }
+      currentStep = stepNumber;
+    }
+
+    function validateStep(stepNumber) {
+      const stepEl = document.querySelector(`.step[data-step="${stepNumber}"]`);
+      const input = stepEl.querySelector("input");
+      const errorEl = document.getElementById(`error-${stepNumber}`);
+      errorEl.textContent = "";
+
+      if (input.hasAttribute("required") && !input.value.trim()) {
+        errorEl.textContent = "Please fill out this field to continue.";
+        input.focus();
+        return false;
+      }
+
+      if (input.type === "email" && input.value.trim()) {
+        const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!emailPattern.test(input.value.trim())) {
+          errorEl.textContent = "Please enter a valid email address.";
+          input.focus();
+          return false;
+        }
+      }
+
+      return true;
+    }
+
+    function nextStep(stepNumber) {
+      if (!validateStep(stepNumber)) return;
+      if (stepNumber < totalSteps) {
+        showStep(stepNumber + 1);
+      }
+    }
+
+    function prevStep(stepNumber) {
+      if (stepNumber > 1) {
+        showStep(stepNumber - 1);
+      }
+    }
+
+    // Permite avançar com a tecla Enter
+    form.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        if (currentStep < totalSteps) {
+          nextStep(currentStep);
+        } else {
+          form.requestSubmit();
+        }
+      }
+    });
+
+    // Submissão para o Google Sheet
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
+      if (!validateStep(totalSteps)) return;
+
       submitBtn.disabled = true;
       submitBtn.textContent = "Submitting...";
-      statusMsg.className = "";
-      statusMsg.style.display = "none";
 
       try {
         await fetch(SCRIPT_URL, {
@@ -175,16 +415,18 @@
           mode: "no-cors"
         });
 
-        statusMsg.textContent = "Thank you! Your response has been recorded.";
-        statusMsg.className = "success";
-        form.reset();
+        document.querySelectorAll(".step").forEach(el => el.classList.remove("active"));
+        document.getElementById("success-screen").classList.add("active");
       } catch (error) {
-        statusMsg.textContent = "Something went wrong. Please try again.";
-        statusMsg.className = "error";
-      } finally {
+        document.getElementById("error-4").textContent = "Something went wrong. Please try again.";
         submitBtn.disabled = false;
         submitBtn.textContent = "Submit";
       }
+    });
+
+    // Foco inicial na primeira pergunta
+    window.addEventListener("load", () => {
+      document.getElementById("fullName").focus();
     });
   </script>
 </body>
