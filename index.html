@@ -32,7 +32,7 @@
       flex-direction: column;
     }
 
-    /* Top Header Bar (igual ao exemplo) */
+    /* Barra superior */
     header {
       width: 100%;
       background-color: var(--ccl-blue-dark);
@@ -51,25 +51,17 @@
       gap: 12px;
     }
 
-    /* Se carregares um ficheiro logo.png oficial, ele aparece aqui */
     .logo-img {
-      height: 30px;
+      height: 32px;
       width: auto;
       display: block;
     }
 
-    .logo-fallback {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      text-decoration: none;
-      color: var(--text-white);
-    }
-
     .logo-text {
       font-family: 'Montserrat', sans-serif;
-      font-size: 1rem;
+      font-size: 1.05rem;
       letter-spacing: -0.01em;
+      color: var(--text-white);
     }
 
     .logo-text strong {
@@ -81,7 +73,7 @@
       opacity: 0.9;
     }
 
-    /* Main Content Area */
+    /* Área principal */
     main {
       flex: 1;
       display: flex;
@@ -95,7 +87,6 @@
       max-width: 640px;
     }
 
-    /* Step / Pergunta */
     .step {
       display: none;
       animation: fadeIn 0.35s ease;
@@ -171,7 +162,6 @@
       margin-bottom: 20px;
     }
 
-    /* Botões */
     .actions {
       display: flex;
       align-items: center;
@@ -247,19 +237,11 @@
 </head>
 <body>
 
-  <!-- CABEÇALHO COM LOGÓTIPO CCL -->
+  <!-- CABEÇALHO COM LOGÓTIPO OFICIAL CCL EMBUTIDO -->
   <header>
     <div class="header-inner">
-      <!-- Se carregares o ficheiro oficial 'logo.png' no GitHub, ele será usado automaticamente. Caso contrário, aparece o logótipo em SVG abaixo. -->
-      <img src="logo.png" alt="Católica Consulting Linked" class="logo-img"
-           onerror="this.style.display='none'; document.getElementById('svg-logo').style.display='flex';">
-      <div id="svg-logo" class="logo-fallback" style="display:none;">
-        <svg width="28" height="30" viewBox="0 0 32 34" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path d="M16 2L28.5 9.2V23.6L16 30.8L3.5 23.6V9.2L16 2Z" stroke="white" stroke-width="2.4" stroke-linejoin="round"/>
-          <path d="M16 7.5C12.2 10.5 11.2 15.8 14.5 20.5C15.5 21.9 16 23.5 16 25.5C16 21 19.8 17.8 20.5 13.5C21 10.6 18.8 8.5 16 7.5Z" stroke="white" stroke-width="2" stroke-linejoin="round"/>
-        </svg>
-        <div class="logo-text"><strong>Católica Consulting</strong> <span>Linked</span></div>
-      </div>
+      <img src="data:image/png;base64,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" alt="Católica Consulting Linked" class="logo-img">
+      <div class="logo-text"><strong>Católica Consulting</strong> <span>Linked</span></div>
     </div>
   </header>
 
@@ -321,7 +303,7 @@
 
       </form>
 
-      <!-- ECRÃ FINAL DE CONFIRMAÇÃO (igual ao exemplo) -->
+      <!-- ECRÃ FINAL DE CONFIRMAÇÃO -->
       <div class="step" id="success-screen">
         <div class="eyebrow">CONTACT US · CATÓLICA CONSULTING LINKED</div>
         <h1>Thank you for reaching out.</h1>
